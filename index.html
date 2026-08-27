@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hlebn Team — Официальный сайт</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #14100d;
+            --bg-card: #201a15;
+            --bg-card-hover: #2d241d;
+            --accent-orange: #d97724;
+            --accent-yellow: #e6b437;
+            --accent-beige: #e8d8c3;
+            --text-muted: #a39281;
+            --border: #3d3126;
+            --radius: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--accent-beige);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(180deg, rgba(32, 26, 21, 0.95) 0%, rgba(20, 16, 13, 0.95) 100%);
+            border-bottom: 2px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--accent-yellow), var(--accent-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+
+        nav {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 4px 0;
+        }
+
+        .nav-btn {
+            background: none;
+            border: 1px solid transparent;
+            color: var(--accent-beige);
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--bg-card);
+            border-color: var(--accent-orange);
+            color: var(--accent-yellow);
+        }
+
+        main {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: radial-gradient(circle at center, rgba(217, 119, 36, 0.15) 0%, rgba(20, 16, 13, 0) 70%);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(36px, 6vw, 64px);
+            color: var(--accent-yellow);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--accent-beige);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, border-color 0.2s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-orange);
+            background: var(--bg-card-hover);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background-color: #0d0a08;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-body {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--accent-yellow);
+            margin-bottom: 10px;
+        }
+
+        .card-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            flex: 1;
+        }
+
+        .card-author {
+            font-size: 12px;
+            color: var(--accent-orange);
+            margin-top: 12px;
+            font-weight: 600;
+        }
+
+        .lock-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(20, 16, 13, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .lock-timer {
+            font-family: monospace;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--accent-yellow);
+            margin-top: 10px;
+            letter-spacing: 2px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--accent-orange), var(--accent-yellow));
+            color: #14100d;
+            border: none;
+            padding: 12px 24px;
+            font-weight: 700;
+            border-radius: var(--radius);
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: opacity 0.2s;
+            margin-top: 15px;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .full-view {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .full-view-img {
+            width: 100%;
+            max-height: 480px;
+            object-fit: contain;
+            background: #0d0a08;
+            border-radius: var(--radius);
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+        }
+
+        .full-view-title {
+            font-size: 32px;
+            color: var(--accent-yellow);
+            margin-bottom: 12px;
+        }
+
+        .full-view-meta {
+            color: var(--accent-orange);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .full-view-content {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--accent-beige);
+            white-space: pre-line;
+            margin-bottom: 30px;
+        }
+
+        .back-btn {
+            background: var(--border);
+            color: var(--accent-beige);
+            border: none;
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .contact-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 40px;
+            text-align: center;
+            max-width: 500px;
+            margin: 40px auto;
+        }
+
+        .modal-bg {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 540px;
+            padding: 30px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent-beige);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 14px;
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-orange);
+        }
+
+        footer {
+            background: #0d0a08;
+            border-top: 1px solid var(--border);
+            padding: 20px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .secret-trigger {
+            color: #221a14;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .secret-trigger:hover {
+            color: var(--border);
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .full-view {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo" onclick="switchTab('home')">HLEBN TEAM</div>
+            <nav>
+                <button class="nav-btn active" onclick="switchTab('home')">Главная</button>
+                <button class="nav-btn" onclick="switchTab('news')">Новости</button>
+                <button class="nav-btn" onclick="switchTab('games')">Игры</button>
+                <button class="nav-btn" onclick="switchTab('videos')">Видео</button>
+                <button class="nav-btn" onclick="switchTab('arts')">Арты</button>
+                <button class="nav-btn" onclick="switchTab('contacts')">Контакты</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="tab-home" class="tab-content active">
+            <div class="hero">
+                <h1>Hlebn Team</h1>
+                <p>Добро пожаловать в инди-мастерскую Hlebn Team! Здесь мы создаем сюжетные игры, визуальные новеллы, делимся новостями разработки, артами и саундтреками.</p>
+            </div>
+            <h2 style="color: var(--accent-yellow); margin-bottom: 20px; font-family: 'Cinzel', serif;">Свежие материалы</h2>
+            <div id="home-feed" class="grid"></div>
+        </section>
+
+        <section id="tab-news" class="tab-content">
+            <div id="news-detail-container" style="display: none;"></div>
+            <div id="news-grid-container">
+                <h2 style="color: var(--accent-yellow); margin-bottom: 20px; font-family: 'Cinzel', serif;">Новости команды</h2>
+                <div id="news-feed" class="grid"></div>
+            </div>
+        </section>
+
+        <section id="tab-games" class="tab-content">
+            <div id="game-detail-container" style="display: none;"></div>
+            <div id="games-grid-container">
+                <h2 style="color: var(--accent-yellow); margin-bottom: 20px; font-family: 'Cinzel', serif;">Разработанные игры</h2>
+                <div id="games-feed" class="grid"></div>
+            </div>
+        </section>
+
+        <section id="tab-videos" class="tab-content">
+            <h2 style="color: var(--accent-yellow); margin-bottom: 20px; font-family: 'Cinzel', serif;">Видео и тизеры</h2>
+            <div id="videos-feed" class="grid"></div>
+        </section>
+
+        <section id="tab-arts" class="tab-content">
+            <h2 style="color: var(--accent-yellow); margin-bottom: 20px; font-family: 'Cinzel', serif;">Галерея артов</h2>
+            <div id="arts-feed" class="grid"></div>
+        </section>
+
+        <section id="tab-contacts" class="tab-content">
+            <div class="contact-box">
+                <h2 style="color: var(--accent-yellow); margin-bottom: 15px; font-family: 'Cinzel', serif;">Связь с нами</h2>
+                <p style="color: var(--text-muted); margin-bottom: 25px; line-height: 1.6;">По всем вопросам сотрудничества, багов или предложений вы можете связаться напрямую в Telegram:</p>
+                <a href="https://t.me/Hlebnikx" target="_blank" class="btn-primary" style="font-size: 16px;">Написать в Telegram (@Hlebnikx)</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div>&copy; 2026 Hlebn Team. Все права защищены.</div>
+        <span class="secret-trigger" onclick="openAdminAuth()">•</span>
+    </footer>
+
+    <div id="auth-modal" class="modal-bg">
+        <div class="modal-box" style="max-width: 360px; text-align: center;">
+            <h3 style="color: var(--accent-yellow); margin-bottom: 15px;">Панель управления</h3>
+            <div class="form-group">
+                <label>Введите код доступа</label>
+                <input type="password" id="admin-pass" class="form-control" placeholder="••••••••">
+            </div>
+            <button class="btn-primary" onclick="verifyAdmin()" style="width: 100%;">Войти</button>
+            <button class="back-btn" onclick="closeModals()" style="width: 100%; margin-top: 10px;">Отмена</button>
+        </div>
+    </div>
+
+    <div id="admin-modal" class="modal-bg">
+        <div class="modal-box">
+            <h3 style="color: var(--accent-yellow); margin-bottom: 20px;">Опубликовать материал</h3>
+            
+            <div class="form-group">
+                <label>Раздел публикации</label>
+                <select id="post-type" class="form-control" onchange="adjustFormFields()">
+                    <option value="news">Новость</option>
+                    <option value="games">Игра</option>
+                    <option value="videos">Видео</option>
+                    <option value="arts">Арт</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Название / Заголовок</label>
+                <input type="text" id="post-title" class="form-control" placeholder="Заголовок">
+            </div>
+
+            <div class="form-group" id="group-author">
+                <label>Автор / Художник</label>
+                <input type="text" id="post-author" class="form-control" placeholder="Hlebn Team / Имя">
+            </div>
+
+            <div class="form-group">
+                <label>Прямая ссылка на изображение</label>
+                <input type="text" id="post-image" class="form-control" placeholder="https://...">
+            </div>
+
+            <div class="form-group" id="group-link">
+                <label id="label-link">Ссылка (Скачивание / YouTube)</label>
+                <input type="text" id="post-link" class="form-control" placeholder="https://...">
+            </div>
+
+            <div class="form-group" id="group-desc">
+                <label>Описание / Текст материала</label>
+                <textarea id="post-desc" class="form-control" rows="5" placeholder="Полный текст..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Таймер до открытия (Оставьте пустым, если открыть сразу)</label>
+                <input type="datetime-local" id="post-timer" class="form-control">
+            </div>
+
+            <button class="btn-primary" onclick="savePost()" style="width: 100%;">Опубликовать на сайт</button>
+            <button class="back-btn" onclick="closeModals()" style="width: 100%; margin-top: 10px;">Закрыть</button>
+        </div>
+    </div>
+
+    <script>
+        const ADMIN_PIN = "hlebn2026";
+        let initialData = [
+            {
+                id: 1,
+                type: "games",
+                title: "HlebnTale",
+                author: "Hlebn Team",
+                image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80",
+                link: "https://t.me/Hlebnikx",
+                desc: "Сюжетная RPG с динамичной боевой системой, уникальными паттернами атак и глубокой атмосферой.",
+                timer: "",
+                created: Date.now()
+            },
+            {
+                id: 2,
+                type: "news",
+                title: "Обновление графики и разработка демо",
+                author: "Hlebn Team",
+                image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=80",
+                link: "",
+                desc: "Мы полностью переработали локации игры, добавили новые детали окружения, исправили баги боевой системы и готовим сочный саундтрек!",
+                timer: "",
+                created: Date.now()
+            }
+        ];
+
+        function getDB() {
+            const data = localStorage.getItem("hlebn_db");
+            return data ? JSON.parse(data) : initialData;
+        }
+
+        function saveDB(data) {
+            localStorage.setItem("hlebn_db", JSON.stringify(data));
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+
+            const targetTab = document.getElementById(`tab-${tabId}`);
+            if (targetTab) targetTab.classList.add('active');
+
+            const navBtns = Array.from(document.querySelectorAll('.nav-btn'));
+            const activeBtn = navBtns.find(btn => btn.getAttribute('onclick').includes(tabId));
+            if (activeBtn) activeBtn.classList.add('active');
+
+            closeDetails();
+            renderFeeds();
+        }
+
+        function isLocked(timerStr) {
+            if (!timerStr) return false;
+            return new Date(timerStr).getTime() > Date.now();
+        }
+
+        function getRemainingTime(timerStr) {
+            const dist = new Date(timerStr).getTime() - Date.now();
+            if (dist <= 0) return "00:00:00";
+            const h = String(Math.floor(dist / (1000 * 60 * 60))).padStart(2, '0');
+            const m = String(Math.floor((dist % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+            const s = String(Math.floor((dist % (1000 * 60)) / 1000)).padStart(2, '0');
+            return `${h}:${m}:${s}`;
+        }
+
+        function renderFeeds() {
+            const db = getDB();
+            
+            const renderGrid = (items, containerId, clickHandler) => {
+                const container = document.getElementById(containerId);
+                if (!container) return;
+                container.innerHTML = "";
+
+                if (items.length === 0) {
+                    container.innerHTML = `<div style="color: var(--text-muted); grid-column: 1/-1;">Материалов пока нет.</div>`;
+                    return;
+                }
+
+                items.forEach(item => {
+                    const locked = isLocked(item.timer);
+                    const card = document.createElement("div");
+                    card.className = "card";
+                    
+                    let imageHtml = item.image ? `<img src="${item.image}" class="card-img" alt="${item.title}">` : '';
+                    let lockHtml = locked ? `
+                        <div class="lock-overlay">
+                            <div style="font-size: 14px; color: var(--accent-orange); font-weight: 700;">ДОСТУП ЗАБЛОКИРОВАН</div>
+                            <div class="lock-timer" data-timer="${item.timer}">${getRemainingTime(item.timer)}</div>
+                        </div>
+                    ` : '';
+
+                    let descPreview = item.desc ? (item.desc.length > 100 ? item.desc.substring(0, 100) + '...' : item.desc) : '';
+
+                    card.innerHTML = `
+                        ${lockHtml}
+                        ${imageHtml}
+                        <div class="card-body">
+                            <div class="card-title">${item.title}</div>
+                            <div class="card-desc">${descPreview}</div>
+                            ${item.author ? `<div class="card-author">Автор: ${item.author}</div>` : ''}
+                        </div>
+                    `;
+
+                    if (!locked) {
+                        card.onclick = () => clickHandler(item);
+                    }
+
+                    container.appendChild(card);
+                });
+            };
+
+            renderGrid(db.filter(i => i.type === 'news'), 'news-feed', openNewsDetail);
+            renderGrid(db.filter(i => i.type === 'games'), 'games-feed', openGameDetail);
+            renderGrid(db.filter(i => i.type === 'videos'), 'videos-feed', (item) => {
+                if (item.link) window.open(item.link, '_blank');
+            });
+            renderGrid(db.filter(i => i.type === 'arts'), 'arts-feed', openNewsDetail);
+
+            const recent = [...db].reverse().slice(0, 3);
+            renderGrid(recent, 'home-feed', (item) => {
+                if (item.type === 'news') { switchTab('news'); openNewsDetail(item); }
+                else if (item.type === 'games') { switchTab('games'); openGameDetail(item); }
+                else if (item.type === 'videos' && item.link) { window.open(item.link, '_blank'); }
+                else if (item.type === 'arts') { switchTab('arts'); openNewsDetail(item); }
+            });
+        }
+
+        function openNewsDetail(item) {
+            document.getElementById('news-grid-container').style.display = 'none';
+            const detail = document.getElementById('news-detail-container');
+            detail.style.display = 'block';
+
+            detail.innerHTML = `
+                <button class="back-btn" onclick="closeDetails()">← Назад к списку</button>
+                <div class="full-view">
+                    ${item.image ? `<img src="${item.image}" class="full-view-img">` : ''}
+                    <h1 class="full-view-title">${item.title}</h1>
+                    ${item.author ? `<div class="full-view-meta">Автор: ${item.author}</div>` : ''}
+                    <div class="full-view-content">${item.desc || ''}</div>
+                </div>
+            `;
+        }
+
+        function openGameDetail(item) {
+            document.getElementById('games-grid-container').style.display = 'none';
+            const detail = document.getElementById('game-detail-container');
+            detail.style.display = 'block';
+
+            detail.innerHTML = `
+                <button class="back-btn" onclick="closeDetails()">← Назад ко всем играм</button>
+                <div class="full-view">
+                    ${item.image ? `<img src="${item.image}" class="full-view-img">` : ''}
+                    <h1 class="full-view-title">${item.title}</h1>
+                    <div class="full-view-meta">Разработчик: ${item.author || 'Hlebn Team'}</div>
+                    <div class="full-view-content">${item.desc || ''}</div>
+                    ${item.link ? `<a href="${item.link}" target="_blank" class="btn-primary" style="font-size: 16px;">Скачать игру</a>` : ''}
+                </div>
+            `;
+        }
+
+        function closeDetails() {
+            const newsGrid = document.getElementById('news-grid-container');
+            const newsDetail = document.getElementById('news-detail-container');
+            const gamesGrid = document.getElementById('games-grid-container');
+            const gamesDetail = document.getElementById('game-detail-container');
+
+            if (newsGrid) newsGrid.style.display = 'block';
+            if (newsDetail) newsDetail.style.display = 'none';
+            if (gamesGrid) gamesGrid.style.display = 'block';
+            if (gamesDetail) gamesDetail.style.display = 'none';
+        }
+
+        function openAdminAuth() {
+            document.getElementById('auth-modal').style.display = 'flex';
+        }
+
+        function verifyAdmin() {
+            const val = document.getElementById('admin-pass').value;
+            if (val === ADMIN_PIN) {
+                document.getElementById('auth-modal').style.display = 'none';
+                document.getElementById('admin-modal').style.display = 'flex';
+                document.getElementById('admin-pass').value = '';
+                adjustFormFields();
+            } else {
+                alert("Неверный код доступа!");
+            }
+        }
+
+        function closeModals() {
+            document.getElementById('auth-modal').style.display = 'none';
+            document.getElementById('admin-modal').style.display = 'none';
+        }
+
+        function adjustFormFields() {
+            const type = document.getElementById('post-type').value;
+            const labelLink = document.getElementById('label-link');
+            if (type === 'videos') {
+                labelLink.innerText = "Ссылка на YouTube-видео";
+            } else if (type === 'games') {
+                labelLink.innerText = "Ссылка на скачивание игры";
+            } else {
+                labelLink.innerText = "Дополнительная ссылка (опционально)";
+            }
+        }
+
+        function savePost() {
+            const type = document.getElementById('post-type').value;
+            const title = document.getElementById('post-title').value.trim();
+            const author = document.getElementById('post-author').value.trim();
+            const image = document.getElementById('post-image').value.trim();
+            const link = document.getElementById('post-link').value.trim();
+            const desc = document.getElementById('post-desc').value.trim();
+            const timer = document.getElementById('post-timer').value;
+
+            if (!title) {
+                alert("Введите название!");
+                return;
+            }
+
+            const db = getDB();
+            db.push({
+                id: Date.now(),
+                type,
+                title,
+                author,
+                image,
+                link,
+                desc,
+                timer,
+                created: Date.now()
+            });
+
+            saveDB(db);
+            closeModals();
+            renderFeeds();
+
+            document.getElementById('post-title').value = '';
+            document.getElementById('post-author').value = '';
+            document.getElementById('post-image').value = '';
+            document.getElementById('post-link').value = '';
+            document.getElementById('post-desc').value = '';
+            document.getElementById('post-timer').value = '';
+
+            alert("Успешно опубликовано!");
+        }
+
+        setInterval(() => {
+            document.querySelectorAll('.lock-timer').forEach(el => {
+                const timerStr = el.getAttribute('data-timer');
+                if (timerStr) {
+                    el.innerText = getRemainingTime(timerStr);
+                    if (!isLocked(timerStr)) {
+                        renderFeeds();
+                    }
+                }
+            });
+        }, 1000);
+
+        renderFeeds();
+    </script>
+</body>
+</html>
