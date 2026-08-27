@@ -3,164 +3,147 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hlebn Team — Game Hub</title>
+    <title>Hlebn Team</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Patrick+Hand&family=Rubik+Mono+One&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #08080a;
-            --panel-bg: #101014;
-            --panel-inner: #16161c;
-            --border-white: #ffffff;
-            --border-dim: #333340;
-            --ut-yellow: #ffff00;
-            --ut-red: #ff0044;
-            --ut-orange: #ff8800;
-            --ut-white: #ffffff;
-            --ut-gray: #888899;
-            --font-pixel: 'Press Start 2P', monospace;
-            --font-dialog: 'VT323', monospace;
+            --bg-base: #ff6a00;
+            --bg-tile: #ffffff;
+            --bar-purple: #1f0831;
+            --text-white: #ffffff;
+            --text-outline: #000000;
+            --active-color: #ff3700;
+            --font-game: 'Luckiest Guy', cursive;
+            --font-hand: 'Patrick Hand', cursive;
+            --font-ui: 'Rubik Mono One', sans-serif;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            image-rendering: pixelated;
+            user-select: none;
         }
 
         body {
-            background-color: #050507;
+            background-color: var(--bg-base);
             background-image: 
-                linear-gradient(45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%),
-                linear-gradient(-45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%),
-                linear-gradient(45deg, transparent 75%, rgba(255, 136, 0, 0.08) 75%),
-                linear-gradient(-45deg, transparent 75%, rgba(255, 136, 0, 0.08) 75%);
-            background-size: 80px 80px;
-            background-position: 0 0, 0 40px, 40px -40px, -40px 0px;
-            animation: moveChessBoard 25s linear infinite;
-            color: var(--ut-white);
-            font-family: var(--font-pixel);
+                linear-gradient(45deg, var(--bg-tile) 25%, transparent 25%),
+                linear-gradient(-45deg, var(--bg-tile) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, var(--bg-tile) 75%),
+                linear-gradient(-45deg, transparent 75%, var(--bg-tile) 75%);
+            background-size: 64px 64px;
+            background-position: 0 0, 0 32px, 32px -32px, -32px 0px;
+            animation: moveChessBoard 4s linear infinite;
+            color: var(--text-white);
+            font-family: var(--font-game);
             min-height: 100vh;
             display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            padding: 30px 15px;
+            flex-direction: column;
+            overflow-x: hidden;
+            transition: background 0.3s ease;
+        }
+
+        body.detail-mode {
+            --bg-base: #020712;
+            --bg-tile: #0088ff;
+            --bar-purple: #02070f;
+            --active-color: #00d0ff;
         }
 
         @keyframes moveChessBoard {
-            0% { background-position: 0 0, 0 40px, 40px -40px, -40px 0px; }
-            100% { background-position: 80px 80px, 80px 120px, 120px 40px, 40px 80px; }
+            0% { background-position: 0 0, 0 32px, 32px -32px, -32px 0px; }
+            100% { background-position: 64px 64px, 64px 96px, 96px 32px, 32px 64px; }
         }
 
-        #game-cabinet {
-            width: 100%;
-            max-width: 1040px;
-            background-color: var(--panel-bg);
-            border: 4px solid var(--border-white);
-            box-shadow: 0 0 40px rgba(0, 0, 0, 0.95), 0 0 15px rgba(255, 255, 255, 0.15);
+        #top-bar {
+            background-color: var(--bar-purple);
+            height: 48px;
             display: flex;
-            flex-direction: column;
-            position: relative;
-        }
-
-        header {
-            background: #000000;
-            border-bottom: 4px solid var(--border-white);
-            padding: 18px 24px;
-            display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 16px;
+            padding: 0 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 4px solid #000;
         }
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            cursor: pointer;
-        }
-
-        .soul-icon {
-            color: var(--ut-red);
-            font-size: 16px;
-            animation: soulPulse 1.2s infinite alternate;
-        }
-
-        @keyframes soulPulse {
-            0% { transform: scale(1); }
-            100% { transform: scale(1.25); }
-        }
-
-        .logo-title {
-            font-size: 16px;
-            color: var(--ut-yellow);
+        .mode-title {
+            font-family: var(--font-hand);
+            font-size: 28px;
+            color: #fff;
             letter-spacing: 1px;
-            text-shadow: 2px 2px #555500;
+            text-align: center;
+            flex: 1;
+        }
+
+        .burger-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 28px;
+            cursor: pointer;
+            z-index: 101;
+        }
+
+        #game-layout {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 24px;
+            gap: 30px;
         }
 
         nav {
             display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
+            flex-direction: column;
+            gap: 12px;
+            justify-content: center;
         }
 
-        .nav-btn {
-            background: #000000;
-            border: 2px solid var(--border-white);
-            color: var(--ut-white);
-            font-family: var(--font-pixel);
-            font-size: 9px;
-            padding: 10px 14px;
+        .nav-tab {
+            font-size: 38px;
+            color: #ffffff;
             cursor: pointer;
-            transition: all 0.1s ease;
-        }
-
-        .nav-btn:hover, .nav-btn.active {
-            background: var(--ut-yellow);
-            color: #000000;
-            border-color: var(--ut-yellow);
-            box-shadow: 2px 2px 0 #ffffff;
-        }
-
-        .banner-telegram {
-            background: #000000;
-            border-bottom: 4px solid var(--border-white);
-            padding: 14px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-
-        .banner-text {
-            font-family: var(--font-dialog);
-            font-size: 22px;
-            color: var(--ut-white);
-        }
-
-        .banner-btn {
-            background: var(--ut-red);
-            border: 2px solid var(--border-white);
-            color: var(--ut-white);
-            font-family: var(--font-pixel);
-            font-size: 10px;
-            padding: 10px 18px;
             text-decoration: none;
-            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            -webkit-text-stroke: 2.5px #000000;
+            text-shadow: 4px 4px 0px #000000;
+            transition: transform 0.1s ease, color 0.1s ease;
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 4px;
         }
 
-        .banner-btn:hover {
-            background: #ffffff;
-            color: #000000;
+        .nav-tab:hover {
+            transform: translateX(12px) scale(1.05);
+            color: #ffe600;
+        }
+
+        .nav-tab.active {
+            color: var(--active-color);
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 100%);
+            -webkit-text-stroke: 2.5px #ffffff;
+            text-shadow: 4px 4px 0px #000000;
+            transform: translateX(16px);
         }
 
         main {
+            background: rgba(0, 0, 0, 0.45);
+            border: 4px solid #000000;
+            box-shadow: 8px 8px 0px #000000;
+            border-radius: 8px;
             padding: 24px;
-            flex: 1;
+            overflow-y: auto;
+            max-height: calc(100vh - 160px);
         }
 
         .tab-content {
@@ -171,90 +154,75 @@
             display: block;
         }
 
-        .featured-box {
-            background: var(--panel-inner);
-            border: 4px solid var(--border-white);
+        .banner-box {
+            background: var(--bar-purple);
+            border: 4px solid #000;
+            box-shadow: 6px 6px 0px #000;
             padding: 24px;
-            margin-bottom: 28px;
-            position: relative;
+            margin-bottom: 24px;
         }
 
-        .featured-tag {
-            font-size: 9px;
-            color: var(--ut-orange);
+        .banner-box h1 {
+            font-size: 32px;
+            color: #ffe600;
+            -webkit-text-stroke: 1.5px #000;
+            text-shadow: 3px 3px 0px #000;
             margin-bottom: 12px;
         }
 
-        .featured-title {
-            font-size: 18px;
-            color: var(--ut-yellow);
-            margin-bottom: 14px;
-            line-height: 1.4;
-        }
-
-        .featured-text {
-            font-family: var(--font-dialog);
+        .banner-box p {
+            font-family: var(--font-hand);
             font-size: 24px;
-            line-height: 1.3;
-            color: var(--ut-white);
-        }
-
-        .section-bar {
-            font-size: 12px;
-            color: var(--ut-yellow);
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .section-bar::after {
-            content: '';
-            flex: 1;
-            height: 2px;
-            background: var(--border-dim);
+            line-height: 1.4;
+            color: #ffffff;
         }
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 20px;
         }
 
         .card {
-            background: var(--panel-inner);
-            border: 3px solid var(--border-white);
+            background: #000000;
+            border: 4px solid #ffffff;
+            box-shadow: 6px 6px 0px #000000;
+            border-radius: 4px;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
             cursor: pointer;
             position: relative;
-            transition: border-color 0.1s, transform 0.1s;
+            transition: transform 0.15s ease, border-color 0.15s ease;
         }
 
         .card:hover {
-            border-color: var(--ut-yellow);
-            transform: translateY(-2px);
+            transform: translateY(-4px);
+            border-color: #ffe600;
         }
 
-        .card-preview {
+        .card-img-wrap {
             width: 100%;
-            height: 170px;
-            background: #000000;
-            border-bottom: 3px solid var(--border-white);
+            height: 160px;
+            background: #1a1a1a;
+            border-bottom: 4px solid #000;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
             object-fit: cover;
             display: block;
         }
 
-        .card-preview-placeholder {
+        .card-img-empty {
             width: 100%;
-            height: 170px;
-            background: #000000;
-            border-bottom: 3px solid var(--border-white);
+            height: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--border-dim);
-            font-size: 32px;
+            font-size: 16px;
+            color: #555;
         }
 
         .card-body {
@@ -265,38 +233,34 @@
         }
 
         .card-title {
-            font-size: 11px;
-            color: var(--ut-white);
-            margin-bottom: 10px;
-            line-height: 1.4;
+            font-size: 18px;
+            color: #ffffff;
+            margin-bottom: 8px;
+            -webkit-text-stroke: 1px #000;
         }
 
         .card:hover .card-title {
-            color: var(--ut-yellow);
+            color: #ffe600;
         }
 
         .card-desc {
-            font-family: var(--font-dialog);
+            font-family: var(--font-hand);
             font-size: 20px;
-            color: var(--ut-gray);
+            color: #dddddd;
             line-height: 1.2;
             flex: 1;
         }
 
-        .card-footer {
-            margin-top: 14px;
-            font-size: 8px;
-            color: var(--ut-orange);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        .card-author {
+            font-size: 12px;
+            color: #ff8800;
+            margin-top: 12px;
         }
 
-        .lock-shield {
+        .lock-badge {
             position: absolute;
             inset: 0;
-            background: rgba(0, 0, 0, 0.94);
-            border: 3px dashed var(--ut-red);
+            background: rgba(0, 0, 0, 0.95);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -306,220 +270,207 @@
             z-index: 2;
         }
 
-        .lock-title {
-            font-size: 9px;
-            color: var(--ut-red);
+        .lock-badge-title {
+            font-size: 16px;
+            color: #ff2200;
+            -webkit-text-stroke: 1px #000;
             margin-bottom: 8px;
         }
 
-        .lock-clock {
-            font-size: 14px;
-            color: var(--ut-yellow);
+        .lock-badge-timer {
+            font-size: 22px;
+            color: #ffe600;
         }
 
-        .view-panel {
-            background: var(--panel-inner);
-            border: 4px solid var(--border-white);
+        .btn-blast {
+            background: #ff5500;
+            color: #ffffff;
+            border: 3px solid #000000;
+            box-shadow: 4px 4px 0px #000000;
+            font-family: var(--font-game);
+            font-size: 16px;
+            padding: 10px 20px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            text-transform: uppercase;
+            border-radius: 4px;
+        }
+
+        .btn-blast:hover {
+            background: #ffe600;
+            color: #000000;
+        }
+
+        .full-detail-card {
+            background: #000000;
+            border: 4px solid #ffffff;
+            box-shadow: 8px 8px 0px #000;
             padding: 24px;
         }
 
-        .view-image {
+        .full-detail-img {
             width: 100%;
-            max-height: 420px;
+            max-height: 400px;
             object-fit: contain;
-            background: #000000;
-            border: 3px solid var(--border-white);
-            margin-bottom: 20px;
-            display: block;
-        }
-
-        .view-title {
-            font-size: 18px;
-            color: var(--ut-yellow);
-            margin-bottom: 10px;
-            line-height: 1.3;
-        }
-
-        .view-meta {
-            font-size: 9px;
-            color: var(--ut-orange);
+            background: #111;
+            border: 4px solid #fff;
             margin-bottom: 20px;
         }
 
-        .view-content {
-            font-family: var(--font-dialog);
-            font-size: 24px;
-            line-height: 1.3;
-            color: var(--ut-white);
-            white-space: pre-line;
-            margin-bottom: 28px;
+        .full-detail-title {
+            font-size: 32px;
+            color: #ffe600;
+            -webkit-text-stroke: 1px #000;
+            margin-bottom: 8px;
         }
 
-        .btn-action {
-            display: inline-block;
-            background: #000000;
-            border: 3px solid var(--border-white);
-            color: var(--ut-white);
-            font-family: var(--font-pixel);
-            font-size: 10px;
-            padding: 14px 24px;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        .btn-action:hover {
-            background: var(--ut-yellow);
-            color: #000000;
-            border-color: var(--ut-yellow);
-        }
-
-        .back-nav {
-            background: none;
-            border: none;
-            color: var(--ut-gray);
-            font-family: var(--font-pixel);
-            font-size: 9px;
-            cursor: pointer;
+        .full-detail-meta {
+            font-size: 14px;
+            color: #ff8800;
             margin-bottom: 16px;
-            display: inline-block;
         }
 
-        .back-nav:hover {
-            color: var(--ut-yellow);
+        .full-detail-text {
+            font-family: var(--font-hand);
+            font-size: 26px;
+            line-height: 1.4;
+            color: #ffffff;
+            white-space: pre-line;
+            margin-bottom: 24px;
         }
 
-        .modal-shade {
+        #bottom-bar {
+            background-color: var(--bar-purple);
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            border-top: 4px solid #000;
+        }
+
+        .secret-trigger {
+            cursor: pointer;
+            color: #3b145a;
+            font-size: 14px;
+        }
+
+        .secret-trigger:hover {
+            color: #ffe600;
+        }
+
+        .modal-bg {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.88);
-            z-index: 1000;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 200;
             justify-content: center;
             align-items: center;
             padding: 20px;
         }
 
-        .modal-window {
+        .modal-box {
+            background: #000000;
+            border: 4px solid #ffffff;
+            box-shadow: 8px 8px 0px #000;
             width: 100%;
-            max-width: 520px;
-            background: var(--panel-bg);
-            border: 4px solid var(--border-white);
+            max-width: 500px;
             padding: 24px;
             max-height: 90vh;
             overflow-y: auto;
         }
 
         .form-row {
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .form-row label {
             display: block;
-            font-size: 9px;
-            color: var(--ut-yellow);
-            margin-bottom: 8px;
+            font-size: 12px;
+            color: #ffe600;
+            margin-bottom: 6px;
+            text-transform: uppercase;
         }
 
         .form-input {
             width: 100%;
-            background: #000000;
-            border: 2px solid var(--border-white);
-            color: var(--ut-white);
-            font-family: var(--font-dialog);
-            font-size: 20px;
+            background: #111111;
+            border: 2px solid #ffffff;
+            color: #ffffff;
+            font-family: var(--font-hand);
+            font-size: 22px;
             padding: 8px 10px;
         }
 
         .form-input:focus {
             outline: none;
-            border-color: var(--ut-yellow);
+            border-color: #ffe600;
         }
 
-        footer {
-            background: #000000;
-            border-top: 4px solid var(--border-white);
-            padding: 16px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 8px;
-            color: var(--ut-gray);
-        }
-
-        .secret-key {
-            cursor: pointer;
-            color: #1a1a24;
-            user-select: none;
-            font-size: 12px;
-        }
-
-        .secret-key:hover {
-            color: var(--ut-yellow);
-        }
-
-        @media (max-width: 768px) {
-            body {
-                padding: 10px 5px;
+        @media (max-width: 860px) {
+            .burger-btn {
+                display: block;
             }
-            header {
-                flex-direction: column;
-                align-items: flex-start;
+
+            #game-layout {
+                grid-template-columns: 1fr;
                 padding: 16px;
             }
+
             nav {
-                width: 100%;
-                display: grid;
-                grid-template-columns: repeat(3, 1fr);
+                display: none;
+                position: fixed;
+                inset: 48px 0 48px 0;
+                background: rgba(31, 8, 49, 0.98);
+                z-index: 99;
+                padding: 30px 20px;
+                align-items: center;
+                gap: 20px;
             }
-            .nav-btn {
-                padding: 8px 4px;
-                font-size: 8px;
-                text-align: center;
+
+            nav.open {
+                display: flex;
             }
-            .grid {
-                grid-template-columns: 1fr;
+
+            .nav-tab {
+                font-size: 32px;
             }
         }
     </style>
 </head>
 <body>
 
-    <div id="game-cabinet">
-        <header>
-            <div class="brand" onclick="switchTab('home')">
-                <span class="soul-icon">♥</span>
-                <span class="logo-title">HLEBN TEAM</span>
-            </div>
-            <nav>
-                <button class="nav-btn active" onclick="switchTab('home')">ГЛАВНАЯ</button>
-                <button class="nav-btn" onclick="switchTab('news')">НОВОСТИ</button>
-                <button class="nav-btn" onclick="switchTab('games')">ИГРЫ</button>
-                <button class="nav-btn" onclick="switchTab('videos')">ВИДЕО</button>
-                <button class="nav-btn" onclick="switchTab('arts')">АРТЫ</button>
-                <button class="nav-btn" onclick="switchTab('contacts')">СВЯЗЬ</button>
-            </nav>
-        </header>
+    <div id="top-bar">
+        <button class="burger-btn" onclick="toggleMenu()">☰</button>
+        <div class="mode-title" id="mode-text">Главное меню</div>
+    </div>
 
-        <div class="banner-telegram">
-            <div class="banner-text">* Новости разработки, арты и эксклюзивные тизеры в Telegram!</div>
-            <a href="https://t.me/Hlebnikx" target="_blank" class="banner-btn">[ ПОДПИСАТЬСЯ ]</a>
-        </div>
+    <div id="game-layout">
+        <nav id="nav-menu">
+            <a class="nav-tab active" onclick="switchTab('home', 'Главное меню')">ГЛАВНАЯ</a>
+            <a class="nav-tab" onclick="switchTab('news', 'Новости разработки')">НОВОСТИ</a>
+            <a class="nav-tab" onclick="switchTab('games', 'Каталог игр')">ИГРЫ</a>
+            <a class="nav-tab" onclick="switchTab('videos', 'Видеоматериалы')">ВИДЕО</a>
+            <a class="nav-tab" onclick="switchTab('arts', 'Галерея артов')">АРТЫ</a>
+            <a class="nav-tab" onclick="switchTab('contacts', 'Поддержка и связь')">КОНТАКТЫ</a>
+        </nav>
 
         <main>
             <section id="tab-home" class="tab-content active">
-                <div class="featured-box">
-                    <div class="featured-tag">[ ИНДИ-МАСТЕРСКАЯ ]</div>
-                    <div class="featured-title">* ДОБРО ПОЖАЛОВАТЬ В HLEBN TEAM</div>
-                    <div class="featured-text">* Здесь разрабатываются сюжетные игры, пишутся саундтреки и создается пиксельный арт. Выберите интересующий раздел меню выше, чтобы продолжить.</div>
+                <div class="banner-box">
+                    <h1>HLEBN TEAM // ГЛАВНАЯ</h1>
+                    <p>Добро пожаловать в инди-мастерскую Hlebn Team! Здесь кипит работа над сюжетами, геймплеем, сочным артом и крутой музыкой. Выбирайте пункты меню слева!</p>
                 </div>
-                <div class="section-bar">* ПОСЛЕДНИЕ РЕЛИЗЫ И МАТЕРИАЛЫ</div>
+                <div style="font-size: 22px; color: #ffe600; -webkit-text-stroke: 1px #000; margin-bottom: 16px;">СВЕЖИЕ МАТЕРИАЛЫ</div>
                 <div id="home-feed" class="grid"></div>
             </section>
 
             <section id="tab-news" class="tab-content">
                 <div id="news-detail" style="display: none;"></div>
                 <div id="news-list-box">
-                    <div class="section-bar">* СВЕЖИЕ НОВОСТИ</div>
+                    <div style="font-size: 22px; color: #ffe600; -webkit-text-stroke: 1px #000; margin-bottom: 16px;">ХРОНИКА РАЗРАБОТКИ</div>
                     <div id="news-feed" class="grid"></div>
                 </div>
             </section>
@@ -527,56 +478,58 @@
             <section id="tab-games" class="tab-content">
                 <div id="game-detail" style="display: none;"></div>
                 <div id="games-list-box">
-                    <div class="section-bar">* НАШИ ПРОЕКТЫ И ДЕМО</div>
+                    <div style="font-size: 22px; color: #ffe600; -webkit-text-stroke: 1px #000; margin-bottom: 16px;">НАШИ ИГРЫ</div>
                     <div id="games-feed" class="grid"></div>
                 </div>
             </section>
 
             <section id="tab-videos" class="tab-content">
-                <div class="section-bar">* ТРЕЙЛЕРЫ И ВИДЕООБЗОРЫ</div>
+                <div style="font-size: 22px; color: #ffe600; -webkit-text-stroke: 1px #000; margin-bottom: 16px;">ТРЕЙЛЕРЫ И ВИДЕО</div>
                 <div id="videos-feed" class="grid"></div>
             </section>
 
             <section id="tab-arts" class="tab-content">
                 <div id="arts-detail" style="display: none;"></div>
                 <div id="arts-list-box">
-                    <div class="section-bar">* ГАЛЕРЕЯ АРТОВ И СПРАЙТОВ</div>
+                    <div style="font-size: 22px; color: #ffe600; -webkit-text-stroke: 1px #000; margin-bottom: 16px;">ГАЛЕРЕЯ АРТОВ</div>
                     <div id="arts-feed" class="grid"></div>
                 </div>
             </section>
 
             <section id="tab-contacts" class="tab-content">
-                <div class="featured-box" style="text-align: center;">
-                    <div class="featured-title" style="color: var(--ut-yellow); margin-bottom: 20px;">* СВЯЗЬ С РАЗРАБОТЧИКОМ</div>
-                    <div class="featured-text" style="margin-bottom: 24px;">* По вопросам багов, сотрудничества или предложений по проектам пишите напрямую в Telegram:</div>
-                    <a href="https://t.me/Hlebnikx" target="_blank" class="btn-action">[ НАПИСАТЬ В TELEGRAM (@Hlebnikx) ]</a>
+                <div class="banner-box" style="text-align: center;">
+                    <h1>СВЯЗЬ И ПОДДЕРЖКА</h1>
+                    <p style="margin-bottom: 20px;">Нашли баг, хотите помочь с тестированием или предложить идею? Пишите создателю напрямую:</p>
+                    <a href="https://t.me/Hlebnikx" target="_blank" class="btn-blast">НАПИСАТЬ В TELEGRAM (@Hlebnikx)</a>
                 </div>
             </section>
         </main>
-
-        <footer>
-            <span>HLEBN TEAM // 2026</span>
-            <span class="secret-key" onclick="openAuthModal()">•</span>
-        </footer>
     </div>
 
-    <div id="auth-modal" class="modal-shade">
-        <div class="modal-window" style="max-width: 380px; text-align: center;">
-            <div class="section-bar" style="justify-content: center;">* ПАРОЛЬ АДМИНИСТРАТОРА</div>
+    <div id="bottom-bar">
+        <div style="font-family: var(--font-hand); font-size: 24px; color: #fff;">
+            Hlebn Team 2026
+        </div>
+        <span class="secret-trigger" onclick="openAuthModal()">•</span>
+    </div>
+
+    <div id="auth-modal" class="modal-bg">
+        <div class="modal-box" style="max-width: 360px; text-align: center;">
+            <div style="font-size: 20px; color: #ffe600; -webkit-text-stroke: 1px #000; margin-bottom: 16px;">КОД ДОСТУПА</div>
             <div class="form-row">
-                <input type="password" id="admin-pass" class="form-input" placeholder="Введите код...">
+                <input type="password" id="admin-pass" class="form-input" placeholder="••••••••">
             </div>
-            <button class="btn-action" style="width: 100%; margin-bottom: 8px;" onclick="checkAuth()">[ ВОЙТИ ]</button>
-            <button class="back-nav" onclick="closeModals()">[ ОТМЕНА ]</button>
+            <button class="btn-blast" style="width: 100%; margin-bottom: 8px;" onclick="checkAuth()">ВОЙТИ</button>
+            <button class="btn-blast" style="width: 100%; background: #333;" onclick="closeModals()">ОТМЕНА</button>
         </div>
     </div>
 
-    <div id="admin-modal" class="modal-shade">
-        <div class="modal-window">
-            <div class="section-bar">* ПУБЛИКАЦИЯ КОНТЕНТА</div>
+    <div id="admin-modal" class="modal-bg">
+        <div class="modal-box">
+            <div style="font-size: 22px; color: #ffe600; -webkit-text-stroke: 1px #000; margin-bottom: 16px;">НОВАЯ ПУБЛИКАЦИЯ</div>
             
             <div class="form-row">
-                <label>РАЗДЕЛ:</label>
+                <label>ТИП:</label>
                 <select id="post-type" class="form-input">
                     <option value="news">НОВОСТЬ</option>
                     <option value="games">ИГРА</option>
@@ -591,7 +544,7 @@
             </div>
 
             <div class="form-row">
-                <label>АВТОР / ХУДОЖНИК:</label>
+                <label>АВТОР / ПОДПИСЬ:</label>
                 <input type="text" id="post-author" class="form-input" placeholder="Hlebn Team">
             </div>
 
@@ -607,16 +560,16 @@
 
             <div class="form-row">
                 <label>ОПИСАНИЕ / ТЕКСТ:</label>
-                <textarea id="post-desc" class="form-input" rows="5"></textarea>
+                <textarea id="post-desc" class="form-input" rows="4"></textarea>
             </div>
 
             <div class="form-row">
-                <label>ТАЙМЕР БЛОКИРОВКИ (ОСТАВЬТЕ ПУСТЫМ ДЛЯ СРАЗУ ОТКРЫТОГО):</label>
+                <label>ТАЙМЕР БЛОКИРОВКИ (ДАТА):</label>
                 <input type="datetime-local" id="post-timer" class="form-input">
             </div>
 
-            <button class="btn-action" style="width: 100%; margin-bottom: 8px;" onclick="savePost()">[ СОХРАНИТЬ ]</button>
-            <button class="back-nav" onclick="closeModals()">[ ЗАКРЫТЬ ]</button>
+            <button class="btn-blast" style="width: 100%; margin-bottom: 8px;" onclick="savePost()">ОПУБЛИКОВАТЬ</button>
+            <button class="btn-blast" style="width: 100%; background: #333;" onclick="closeModals()">ЗАКРЫТЬ</button>
         </div>
     </div>
 
@@ -630,41 +583,54 @@
                 author: "Hlebn Team",
                 image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80",
                 link: "https://t.me/Hlebnikx",
-                desc: "* Динамичная сюжетная RPG с боевкой в стиле Bullet-Hell, командными заклинаниями и уникальным саундтреком.",
+                desc: "Динамичная сюжетная RPG с битвами, уникальными боссами и крутым саундтреком!",
                 timer: "",
                 created: Date.now()
             },
             {
                 id: 2,
                 type: "news",
-                title: "Переработка визуального стиля и саундтрека",
+                title: "Обновление графики и музыки",
                 author: "Hlebn Team",
                 image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=80",
                 link: "",
-                desc: "* Локации пересобираются в чистый пиксельный стиль без мыла. Композитор готовит обновленный боевой пак треков!",
+                desc: "Мы полностью пересобрали локации, убрали мыло и добавили новые боевые треки.",
                 timer: "",
                 created: Date.now()
             }
         ];
 
         function getStorage() {
-            const data = localStorage.getItem("hlebn_cabinet_data");
+            const data = localStorage.getItem("hlebn_blast_data");
             return data ? JSON.parse(data) : defaultItems;
         }
 
         function setStorage(data) {
-            localStorage.setItem("hlebn_cabinet_data", JSON.stringify(data));
+            localStorage.setItem("hlebn_blast_data", JSON.stringify(data));
         }
 
-        function switchTab(tabName) {
+        function toggleMenu() {
+            document.getElementById('nav-menu').classList.toggle('open');
+        }
+
+        function setDetailMode(active) {
+            if (active) document.body.classList.add('detail-mode');
+            else document.body.classList.remove('detail-mode');
+        }
+
+        function switchTab(tabName, titleText) {
+            setDetailMode(false);
+            document.getElementById('mode-text').innerText = titleText;
+            document.getElementById('nav-menu').classList.remove('open');
+
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
 
             const targetTab = document.getElementById(`tab-${tabName}`);
             if (targetTab) targetTab.classList.add('active');
 
-            const navBtns = Array.from(document.querySelectorAll('.nav-btn'));
-            const activeNav = navBtns.find(b => b.getAttribute('onclick').includes(tabName));
+            const navTabs = Array.from(document.querySelectorAll('.nav-tab'));
+            const activeNav = navTabs.find(b => b.getAttribute('onclick').includes(tabName));
             if (activeNav) activeNav.classList.add('active');
 
             hideDetails();
@@ -691,7 +657,7 @@
             container.innerHTML = "";
 
             if (items.length === 0) {
-                container.innerHTML = `<div style="font-family: var(--font-dialog); font-size: 22px; color: var(--ut-gray);">* В этом разделе пока пусто...</div>`;
+                container.innerHTML = `<div style="font-family: var(--font-hand); font-size: 24px; color: #fff;">Материалов пока нет.</div>`;
                 return;
             }
 
@@ -701,28 +667,27 @@
                 card.className = "card";
 
                 let imageTag = item.image 
-                    ? `<img src="${item.image}" class="card-preview" alt="${item.title}">` 
-                    : `<div class="card-preview-placeholder">★</div>`;
+                    ? `<img src="${item.image}" class="card-img" alt="${item.title}">` 
+                    : `<div class="card-img-empty">HLEBN TEAM</div>`;
                 
-                let descCut = item.desc ? (item.desc.length > 90 ? item.desc.substring(0, 90) + '...' : item.desc) : '';
+                let descCut = item.desc ? (item.desc.length > 80 ? item.desc.substring(0, 80) + '...' : item.desc) : '';
 
                 let lockTag = locked ? `
-                    <div class="lock-shield">
-                        <div class="lock-title">[ ДОСТУП ОГРАНИЧЕН ]</div>
-                        <div class="lock-clock" data-time="${item.timer}">${getClockText(item.timer)}</div>
+                    <div class="lock-badge">
+                        <div class="lock-badge-title">СКОРО</div>
+                        <div class="lock-badge-timer" data-time="${item.timer}">${getClockText(item.timer)}</div>
                     </div>
                 ` : '';
 
                 card.innerHTML = `
                     ${lockTag}
-                    ${imageTag}
+                    <div class="card-img-wrap">
+                        ${imageTag}
+                    </div>
                     <div class="card-body">
                         <div class="card-title">${item.title}</div>
                         <div class="card-desc">${descCut}</div>
-                        <div class="card-footer">
-                            <span>${item.author || 'Hlebn Team'}</span>
-                            <span>→</span>
-                        </div>
+                        <div class="card-author">${item.author || 'Hlebn Team'}</div>
                     </div>
                 `;
 
@@ -746,60 +711,64 @@
 
             const recentItems = [...list].reverse().slice(0, 4);
             renderGridSection(recentItems, 'home-feed', (d) => {
-                if (d.type === 'news') { switchTab('news'); openNewsDetail(d); }
-                else if (d.type === 'games') { switchTab('games'); openGameDetail(d); }
+                if (d.type === 'news') { switchTab('news', 'Новости разработки'); openNewsDetail(d); }
+                else if (d.type === 'games') { switchTab('games', 'Каталог игр'); openGameDetail(d); }
                 else if (d.type === 'videos' && d.link) { window.open(d.link, '_blank'); }
-                else if (d.type === 'arts') { switchTab('arts'); openArtDetail(d); }
+                else if (d.type === 'arts') { switchTab('arts', 'Галерея артов'); openArtDetail(d); }
             });
         }
 
         function openNewsDetail(item) {
+            setDetailMode(true);
             document.getElementById('news-list-box').style.display = 'none';
             const box = document.getElementById('news-detail');
             box.style.display = 'block';
             box.innerHTML = `
-                <button class="back-nav" onclick="hideDetails()">[ ← ВЕРНУТЬСЯ К СПИСКУ ]</button>
-                <div class="view-panel">
-                    ${item.image ? `<img src="${item.image}" class="view-image">` : ''}
-                    <div class="view-title">${item.title}</div>
-                    <div class="view-meta">АВТОР: ${item.author || 'Hlebn Team'}</div>
-                    <div class="view-content">${item.desc || ''}</div>
+                <button class="btn-blast" style="margin-bottom: 16px;" onclick="hideDetails()">← НАЗАД К НОВОСТЯМ</button>
+                <div class="full-detail-card">
+                    ${item.image ? `<img src="${item.image}" class="full-detail-img">` : ''}
+                    <div class="full-detail-title">${item.title}</div>
+                    <div class="full-detail-meta">АВТОР: ${item.author || 'Hlebn Team'}</div>
+                    <div class="full-detail-text">${item.desc || ''}</div>
                 </div>
             `;
         }
 
         function openGameDetail(item) {
+            setDetailMode(true);
             document.getElementById('games-list-box').style.display = 'none';
             const box = document.getElementById('game-detail');
             box.style.display = 'block';
             box.innerHTML = `
-                <button class="back-nav" onclick="hideDetails()">[ ← ВСЕ ИГРЫ ]</button>
-                <div class="view-panel">
-                    ${item.image ? `<img src="${item.image}" class="view-image">` : ''}
-                    <div class="view-title">${item.title}</div>
-                    <div class="view-meta">РАЗРАБОТКА: ${item.author || 'Hlebn Team'}</div>
-                    <div class="view-content">${item.desc || ''}</div>
-                    ${item.link ? `<a href="${item.link}" target="_blank" class="btn-action">[ СКАЧАТЬ ПРОЕКТ ]</a>` : ''}
+                <button class="btn-blast" style="margin-bottom: 16px;" onclick="hideDetails()">← ВСЕ ИГРЫ</button>
+                <div class="full-detail-card">
+                    ${item.image ? `<img src="${item.image}" class="full-detail-img">` : ''}
+                    <div class="full-detail-title">${item.title}</div>
+                    <div class="full-detail-meta">РАЗРАБОТКА: ${item.author || 'Hlebn Team'}</div>
+                    <div class="full-detail-text">${item.desc || ''}</div>
+                    ${item.link ? `<a href="${item.link}" target="_blank" class="btn-blast">СКАЧАТЬ ИГРУ</a>` : ''}
                 </div>
             `;
         }
 
         function openArtDetail(item) {
+            setDetailMode(true);
             document.getElementById('arts-list-box').style.display = 'none';
             const box = document.getElementById('arts-detail');
             box.style.display = 'block';
             box.innerHTML = `
-                <button class="back-nav" onclick="hideDetails()">[ ← ВСЯ ГАЛЕРЕЯ ]</button>
-                <div class="view-panel">
-                    ${item.image ? `<img src="${item.image}" class="view-image">` : ''}
-                    <div class="view-title">${item.title}</div>
-                    <div class="view-meta">ХУДОЖНИК: ${item.author || 'Hlebn Team'}</div>
-                    <div class="view-content">${item.desc || ''}</div>
+                <button class="btn-blast" style="margin-bottom: 16px;" onclick="hideDetails()">← ВСЯ ГАЛЕРЕЯ</button>
+                <div class="full-detail-card">
+                    ${item.image ? `<img src="${item.image}" class="full-detail-img">` : ''}
+                    <div class="full-detail-title">${item.title}</div>
+                    <div class="full-detail-meta">ХУДОЖНИК: ${item.author || 'Hlebn Team'}</div>
+                    <div class="full-detail-text">${item.desc || ''}</div>
                 </div>
             `;
         }
 
         function hideDetails() {
+            setDetailMode(false);
             ['news', 'games', 'arts'].forEach(type => {
                 const list = document.getElementById(`${type}-list-box`);
                 const detail = document.getElementById(`${type}-detail`);
@@ -819,7 +788,7 @@
                 document.getElementById('admin-modal').style.display = 'flex';
                 document.getElementById('admin-pass').value = '';
             } else {
-                alert("* НЕВЕРНЫЙ КОД ДОСТУПА!");
+                alert("НЕВЕРНЫЙ КОД ДОСТУПА!");
             }
         }
 
@@ -838,7 +807,7 @@
             const timer = document.getElementById('post-timer').value;
 
             if (!title) {
-                alert("* ВВЕДИТЕ ЗАГОЛОВОК!");
+                alert("ВВЕДИТЕ НАЗВАНИЕ!");
                 return;
             }
 
@@ -868,7 +837,7 @@
         }
 
         setInterval(() => {
-            document.querySelectorAll('.lock-clock').forEach(el => {
+            document.querySelectorAll('.lock-badge-timer').forEach(el => {
                 const timerStr = el.getAttribute('data-time');
                 if (timerStr) {
                     el.innerText = getClockText(timerStr);
